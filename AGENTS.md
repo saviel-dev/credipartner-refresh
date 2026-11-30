@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Design system
+- All brand tokens (OKLCH colors, Inter font, shadows, entrance keyframes) live in src/styles.css; components use tokens only. Why: the UI is a fixed system from context.md.
+- Scroll reveals use framer-motion with viewport.once and respect useReducedMotion; shared CTA/Reveal live in src/components/landing/shared.tsx. Why: consistent entrance animations.
