@@ -8,7 +8,7 @@ import { useEffect, useState } from "react";
 import { CtaButton, Disclaimer, Eyebrow, LOGO_URL, Reveal, VideoFrame } from "@/components/landing/shared";
 
 const SITE = "https://creditpartnerpro.com";
-const PAGE_TITLE = "Credit Partner Pro | Credit Partnership Program";
+const PAGE_TITLE = "CreditPartnerPro.com";
 const PAGE_DESCRIPTION = "For qualified candidates with a credit score of 680 or higher, Credit Partner Pro offers a structured credit partnership opportunity. Eligibility, matching, funding, and earnings are not guaranteed.";
 
 export const Route = createFileRoute("/")({
@@ -105,8 +105,8 @@ function Nav() {
         <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           <a href="#top" className="shrink-0"><img src="/images/logo.png" alt="Credit Partner Pro" className="h-auto w-[140px] object-contain md:w-[180px]" /></a>
           <nav className="hidden items-center gap-7 text-sm font-semibold text-navy md:flex">
-            <a href="#work" className="nav-link transition-colors hover:text-primary">How This Works</a>
-            <a href="#why" className="nav-link transition-colors hover:text-primary">What You Get</a>
+            <a href="#work" className="nav-link transition-colors hover:text-primary">How this Works</a>
+            <a href="#why" className="nav-link transition-colors hover:text-primary">Benefits</a>
             <a href="#protection" className="nav-link transition-colors hover:text-primary">Protection</a>
           </nav>
           <CtaButton className="px-5 py-2.5 text-xs" />
@@ -210,10 +210,10 @@ function Hero() {
 function Benefits() {
   const reduce = useReducedMotion();
   const cards = [
-    { t: "Credit Only", d: "No cash investment required.", stat: "None", statLabel: "Cash investment", Icon: CreditCard, iconStyle: "bg-primary text-primary-foreground", accent: "bg-accent-green", statStyle: "text-primary" },
-    { t: "Stress-Free", d: "No sales or cold calling.", stat: "No sales", statLabel: "Or cold calling", Icon: Ban, iconStyle: "bg-primary text-primary-foreground", accent: "bg-accent-green", statStyle: "text-primary" },
-    { t: "Zero Fees", d: "No startup costs or charges.", stat: "$0", statLabel: "Startup costs", Icon: Wallet, iconStyle: "bg-navy text-navy-foreground", accent: "bg-accent-navy", statStyle: "text-navy" },
-    { t: "Flexible", d: "Approximately 1–2 hours per week.", stat: "1–2 hrs", statLabel: "Per week", Icon: Clock, iconStyle: "bg-navy text-navy-foreground", accent: "bg-accent-navy", statStyle: "text-navy" },
+    { t: "Credit Only", d: "No cash investment required", stat: "None", statLabel: "Cash investment", Icon: CreditCard, iconStyle: "bg-primary text-primary-foreground", accent: "bg-accent-green", statStyle: "text-primary" },
+    { t: "Stress-Free", d: "No sales or cold calling", stat: "No sales", statLabel: "Or cold calling", Icon: Ban, iconStyle: "bg-primary text-primary-foreground", accent: "bg-accent-green", statStyle: "text-primary" },
+    { t: "Zero Fees", d: "No startup costs or charges", stat: "$0", statLabel: "Startup costs", Icon: Wallet, iconStyle: "bg-navy text-navy-foreground", accent: "bg-accent-navy", statStyle: "text-navy" },
+    { t: "Flexible", d: "approximately 1–2 hours per week", stat: "1–2 hrs", statLabel: "Per week", Icon: Clock, iconStyle: "bg-navy text-navy-foreground", accent: "bg-accent-navy", statStyle: "text-navy" },
   ];
   return (
     <section id="why" className="bg-slate-fade py-24">
@@ -585,7 +585,7 @@ function FinalCta() {
         </Reveal>
         <Reveal className="mt-10">
           <div className="rounded-xl border-l-4 border-disclosure-border bg-disclosure p-6 text-sm leading-relaxed text-foreground">
-            <p className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-disclosure-border">Important Disclosure</p>
+            <p className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-disclosure-border">IMPORTANT DISCLOSURE</p>
             <p>Earnings and funding results are not guaranteed. Earnings vary and may be zero. Any earnings amounts shown are estimates based on the Credit Partner compensation structure and potential funding activity and are not promises of individual results. Matching, lender approval, funding amounts and timing are not guaranteed. Participation involves financial and credit risk. See our{" "}
               <a className="font-semibold underline" href={`${SITE}/how-we-estimate-potential-earnings/`}>Earnings Estimate Disclosure</a>,{" "}
               <a className="font-semibold underline" href={`${SITE}/ftc-disclosures/`}>FTC Disclosure</a> and{" "}

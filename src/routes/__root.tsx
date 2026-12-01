@@ -74,7 +74,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Credit Partner Pro | Credit Partnership Program" },
+      { title: "CreditPartnerPro.com" },
       { name: "description", content: "Explore structured credit partnership opportunities with Credit Partner Pro. Eligibility, matching, funding, and earnings are not guaranteed." },
       { name: "author", content: "Credit Partner Pro" },
       { name: "application-name", content: "Credit Partner Pro" },
