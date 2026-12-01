@@ -7,21 +7,28 @@ import {
 import { useEffect, useState } from "react";
 import { CtaButton, Disclaimer, Eyebrow, LOGO_URL, Reveal, VideoFrame } from "@/components/landing/shared";
 
+const SITE = "https://creditpartnerpro.com";
+const PAGE_TITLE = "Credit Partner Pro | Credit Partnership Program";
+const PAGE_DESCRIPTION = "For qualified candidates with a credit score of 680 or higher, Credit Partner Pro offers a structured credit partnership opportunity. Eligibility, matching, funding, and earnings are not guaranteed.";
+
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Credit Partner Pro — Turn Your Credit Into Monthly Income" },
-      { name: "description", content: "If your credit score is 680 or higher, we may match you with an entrepreneur reviewed for program eligibility." },
-      { property: "og:title", content: "Credit Partner Pro — Turn Your Credit Into Monthly Income" },
-      { property: "og:description", content: "Connecting credit partners with entrepreneurs through structured, responsible partnerships." },
+      { title: PAGE_TITLE },
+      { name: "description", content: PAGE_DESCRIPTION },
+      { property: "og:title", content: PAGE_TITLE },
+      { property: "og:description", content: PAGE_DESCRIPTION },
+      { property: "og:url", content: `${SITE}/` },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: PAGE_TITLE },
+      { name: "twitter:description", content: PAGE_DESCRIPTION },
     ],
+    links: [{ rel: "canonical", href: `${SITE}/` }],
   }),
   component: Index,
 });
 
-const SITE = "https://creditpartnerpro.com";
 const ease = [0.22, 1, 0.36, 1] as const;
 
 function AnimatedNumber({ value, prefix = "", suffix = "" }: { value: number; prefix?: string; suffix?: string }) {
@@ -320,20 +327,33 @@ function Process() {
   ] as const;
   const container: Variants = { hidden: reduce ? {} : { opacity: 0, y: 32 }, show: { opacity: 1, y: 0, transition: { duration: 0.6, staggerChildren: 0.14 } } };
   const item: Variants = reduce ? { hidden: {}, show: {} } : { hidden: { opacity: 0, y: 24 }, show: { opacity: 1, y: 0, transition: { duration: 0.5, ease } } };
+  const cardsContainer: Variants = { hidden: {}, show: { transition: { delayChildren: 0.08, staggerChildren: 0.16 } } };
+  const cardItem: Variants = reduce
+    ? { hidden: { opacity: 1 }, show: { opacity: 1 } }
+    : {
+        hidden: { opacity: 0, x: -28 },
+        show: { opacity: 1, x: 0, transition: { duration: 0.45, ease } },
+      };
   return (
-    <section id="work" className="bg-navy py-24 text-navy-foreground">
+    <section id="work" className="bg-navy py-16 text-navy-foreground lg:py-20">
       <motion.div variants={container} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.05, margin: "-40px" }} className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div variants={item} className="mx-auto max-w-3xl text-center">
           <Eyebrow className="text-primary-foreground/70">How This Works</Eyebrow>
-          <h2 className="mt-3 font-hero text-3xl font-extrabold uppercase tracking-tight sm:text-4xl">How the Credit Partner Process Works</h2>
-          <p className="mt-4 text-lg leading-relaxed text-navy-foreground/80">The process is designed to ensure that each candidate understands the opportunity, completes the required verification steps, and reviews the partnership structure before moving forward.</p>
+          <h2 className="mt-2 font-hero text-2xl font-extrabold uppercase tracking-tight sm:text-4xl">How the Credit Partner Process Works</h2>
+          <p className="mt-3 text-base leading-relaxed text-navy-foreground/80 sm:text-lg">The process is designed to ensure that each candidate understands the opportunity, completes the required verification steps, and reviews the partnership structure before moving forward.</p>
         </motion.div>
-        <ol className="mt-14 flex flex-wrap justify-center gap-6">
+        <motion.ol
+          variants={cardsContainer}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.15 }}
+          className="mt-12 grid grid-cols-2 justify-center gap-5 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7"
+        >
           {steps.map(({ t, d, icon }, i) => (
             <motion.li
               key={t}
-              variants={item}
-              className="group relative flex aspect-square min-h-[260px] w-full select-none flex-col justify-between overflow-hidden rounded-[15px] border border-border border-b-4 border-b-transparent bg-card p-7 text-foreground transition-all duration-200 hover:-translate-y-1 hover:border-b-primary xl:p-8 sm:min-h-0 sm:w-[calc(50%-12px)] lg:w-[calc(25%-18px)]"
+              variants={cardItem}
+              className="group relative flex min-h-[190px] w-full select-none flex-col justify-between overflow-hidden rounded-[15px] border border-border border-b-4 border-b-transparent bg-card p-4 text-foreground transition-all duration-200 hover:-translate-y-1 hover:border-b-primary sm:min-h-[200px] xl:min-h-[180px]"
             >
               <div
                 aria-hidden
@@ -346,14 +366,14 @@ function Process() {
                   <FilledProcessIcon name={icon} />
                 </span>
               </div>
-              <div className="mt-auto pr-4">
-                <h3 className="mb-2.5 font-heading text-lg font-bold leading-[1.22] tracking-tight text-navy sm:text-xl">{t}</h3>
-                <p className="text-sm leading-relaxed text-muted-foreground">{d}</p>
+              <div className="mt-auto pr-4 xl:pr-0 xl:text-center">
+                <h3 className="mb-2 font-heading text-base font-bold leading-[1.22] tracking-tight text-navy sm:text-lg xl:text-base">{t}</h3>
+                <p className="hidden text-xs leading-relaxed text-muted-foreground sm:block xl:hidden">{d}</p>
               </div>
             </motion.li>
           ))}
-        </ol>
-        <motion.p variants={item} className="mt-10 text-center text-sm italic text-navy-foreground/70">Matching, lender approval and funding timelines vary.</motion.p>
+        </motion.ol>
+        <motion.p variants={item} className="mt-7 text-center text-sm italic text-navy-foreground/70">Matching, lender approval and funding timelines vary.</motion.p>
       </motion.div>
     </section>
   );
@@ -371,6 +391,16 @@ function Asset() {
   ] as const;
   const container: Variants = { hidden: { opacity: 0 }, show: { opacity: 1, transition: { delayChildren: 0.08, staggerChildren: 0.1 } } };
   const item: Variants = reduce ? { hidden: { opacity: 1 }, show: { opacity: 1 } } : { hidden: { opacity: 0, y: 24 }, show: { opacity: 1, y: 0, transition: { duration: 0.6, ease } } };
+  const cardItem: Variants = reduce
+    ? { hidden: { opacity: 1 }, show: { opacity: 1 } }
+    : {
+        hidden: (index: number) => ({ opacity: 0, x: index < 3 ? -28 : 28 }),
+        show: (index: number) => ({
+          opacity: 1,
+          x: 0,
+          transition: { duration: 0.5, delay: (index < 3 ? index : 3 + (5 - index)) * 0.12, ease },
+        }),
+      };
   return (
     <section className="relative overflow-hidden bg-slate-fade py-24">
       <div aria-hidden className="pointer-events-none absolute -left-40 top-20 size-[420px] rounded-full bg-navy/10 blur-3xl" />
@@ -382,7 +412,15 @@ function Asset() {
         </motion.div>
         <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {points.map(({ t, d, icon, highlighted }, i) => (
-            <motion.div key={t} variants={item} className={`asset-benefit-card flex flex-col p-5 sm:p-6 ${highlighted ? "is-highlighted" : ""}`}>
+            <motion.div
+              key={t}
+              custom={i}
+              variants={cardItem}
+              initial="hidden"
+              whileInView="show"
+              viewport={{ once: true, amount: 0.2 }}
+              className={`asset-benefit-card flex flex-col p-5 sm:p-6 ${highlighted ? "is-highlighted" : ""}`}
+            >
               <div className="relative z-10 mb-4 flex items-start justify-between gap-3">
                 <div className="asset-benefit-icon-badge">
                   <AssetBenefitIcon name={icon} className="asset-benefit-icon" />
@@ -475,6 +513,18 @@ function Protection() {
 }
 
 function FinalCta() {
+  const reduce = useReducedMotion();
+  const ctaContainer: Variants = {
+    hidden: {},
+    show: { transition: { delayChildren: 0.08, staggerChildren: 0.12 } },
+  };
+  const ctaItem: Variants = reduce
+    ? { hidden: { opacity: 1 }, show: { opacity: 1 } }
+    : {
+        hidden: { opacity: 0, y: 32 },
+        show: { opacity: 1, y: 0, transition: { duration: 0.7, ease } },
+      };
+
   return (
     <section className="py-16 md:py-20" aria-labelledby="cta-main-heading">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
@@ -484,47 +534,53 @@ function FinalCta() {
             <div aria-hidden className="cta-corner-block-br" />
             <div aria-hidden className="cta-dot-matrix cta-dot-matrix-tr hidden sm:block" />
             <div aria-hidden className="cta-dot-matrix cta-dot-matrix-bl hidden sm:block" />
-            <div className="cta-inner-frame relative z-10 flex flex-col items-center px-4 py-7 text-center sm:px-8 sm:py-9 lg:px-12 lg:py-11">
-              <div className="cta-eyebrow">
+            <motion.div
+              variants={ctaContainer}
+              initial="hidden"
+              whileInView="show"
+              viewport={{ once: true, amount: 0.25 }}
+              className="cta-inner-frame relative z-10 flex flex-col items-center px-4 py-7 text-center sm:px-8 sm:py-9 lg:px-12 lg:py-11"
+            >
+              <motion.div variants={ctaItem} className="cta-eyebrow">
                 <span className="cta-eyebrow-icon"><ShieldCheck aria-hidden /></span>
                 <span>Credit Partner Program</span>
-              </div>
-              <h2 id="cta-main-heading" className="max-w-4xl font-hero text-xl font-black uppercase leading-[1.15] tracking-tight text-primary-foreground sm:text-3xl lg:text-4xl">
+              </motion.div>
+              <motion.h2 variants={ctaItem} id="cta-main-heading" className="max-w-4xl font-hero text-xl font-black uppercase leading-[1.15] tracking-tight text-primary-foreground sm:text-3xl lg:text-4xl">
                 Ready to Put Your Strong Credit to Work?
-              </h2>
-              <p className="relative mx-auto mt-3 max-w-2xl text-sm leading-[1.6] text-primary-foreground/90 sm:mt-4 sm:text-base lg:text-lg">
+              </motion.h2>
+              <motion.p variants={ctaItem} className="relative mx-auto mt-3 max-w-2xl text-sm leading-[1.6] text-primary-foreground/90 sm:mt-4 sm:text-base lg:text-lg">
                 Transform your excellent credit into additional monthly income. Your journey to put your strong credit to work starts with a single click.
-              </p>
-              <div className="relative mt-6 flex flex-col items-center sm:mt-7">
+              </motion.p>
+              <motion.div variants={ctaItem} className="relative mt-6 flex flex-col items-center sm:mt-7">
                 <CtaButton className="cta-primary-btn px-6 py-3.5 text-sm font-black tracking-[0.08em] sm:px-7 sm:py-3.5" />
                 <p className="mt-2.5 text-xs italic tracking-wide text-primary-foreground sm:text-[13px]">Earnings vary and may be zero.</p>
-              </div>
-              <div className="cta-trust-strip">
+              </motion.div>
+              <motion.div variants={ctaItem} className="cta-trust-strip">
                 <div className="grid w-full max-w-3xl grid-cols-1 gap-2.5 sm:grid-cols-3 sm:gap-3">
-                  <div className="cta-trust-chip">
+                  <motion.div variants={ctaItem} className="cta-trust-chip">
                     <span className="cta-trust-icon-box"><Wallet aria-hidden /></span>
                     <span className="cta-trust-copy text-left">
                       <span className="cta-trust-title">No Cash Investment</span>
                       <span className="cta-trust-caption">No cash capital required</span>
                     </span>
-                  </div>
-                  <div className="cta-trust-chip">
+                  </motion.div>
+                  <motion.div variants={ctaItem} className="cta-trust-chip">
                     <span className="cta-trust-icon-box"><FileSignature aria-hidden /></span>
                     <span className="cta-trust-copy text-left">
                       <span className="cta-trust-title">Written Terms</span>
                       <span className="cta-trust-caption">Responsibilities documented</span>
                     </span>
-                  </div>
-                  <div className="cta-trust-chip">
+                  </motion.div>
+                  <motion.div variants={ctaItem} className="cta-trust-chip">
                     <span className="cta-trust-icon-box"><ShieldCheck aria-hidden /></span>
                     <span className="cta-trust-copy text-left">
                       <span className="cta-trust-title">Credit Protections</span>
                       <span className="cta-trust-caption">Safeguards outlined above</span>
                     </span>
-                  </div>
+                  </motion.div>
                 </div>
-              </div>
-            </div>
+              </motion.div>
+            </motion.div>
           </div>
         </Reveal>
         <Reveal className="mt-10">
@@ -549,7 +605,7 @@ function Footer() {
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 md:grid-cols-2 lg:grid-cols-4 lg:px-8">
         <div>
           <img src={LOGO_URL} alt="Credit Partner Pro" className="h-12 w-auto object-contain" loading="lazy" />
-          <p className="mt-4 text-sm leading-relaxed text-muted-foreground">Connecting credit partners with entrepreneurs through structured, responsible partnerships.</p>
+          <p className="mt-4 text-justify text-sm leading-relaxed text-muted-foreground">Connecting credit partners with entrepreneurs through structured, responsible partnerships.</p>
         </div>
         {[["Useful Links", useful], ["Legal", legal]].map(([h, links]) => (
           <div key={h as string}>

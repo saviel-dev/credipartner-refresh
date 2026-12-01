@@ -22,7 +22,7 @@ export function describeError(error: unknown): string {
     if (!(current instanceof Error)) {
       parts.push(typeof current === "string" ? current : safeStringify(current));
       break;
-    }
+    } 
     const label = depth === 0 ? "" : "caused by: ";
     const status = describeStatus(current);
     parts.push(`${label}${current.stack ?? `${current.name}: ${current.message}`}${status}`);

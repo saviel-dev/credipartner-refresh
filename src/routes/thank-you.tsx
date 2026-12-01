@@ -3,16 +3,23 @@ import { motion, useReducedMotion } from "framer-motion";
 import { CheckCircle2 } from "lucide-react";
 import { Eyebrow, Reveal, VideoFrame } from "@/components/landing/shared";
 
+const SITE = "https://creditpartnerpro.com";
+
 export const Route = createFileRoute("/thank-you")({
   head: () => ({
     meta: [
       { title: "Thank You — Credit Partner Pro" },
-      { name: "description", content: "Your next step with Credit Partner Pro." },
+      { name: "description", content: "Continue to the next step in your Credit Partner Pro application." },
+      { name: "robots", content: "noindex, nofollow" },
       { property: "og:title", content: "Thank You — Credit Partner Pro" },
-      { property: "og:description", content: "Your next step with Credit Partner Pro." },
+      { property: "og:description", content: "Continue to the next step in your Credit Partner Pro application." },
+      { property: "og:url", content: `${SITE}/thank-you` },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Thank You — Credit Partner Pro" },
+      { name: "twitter:description", content: "Continue to the next step in your Credit Partner Pro application." },
     ],
+    links: [{ rel: "canonical", href: `${SITE}/thank-you` }],
   }),
   component: ThankYou,
 });
