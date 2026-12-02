@@ -196,23 +196,23 @@ export function VideoFrame({ id = "9nqlr9s389", title = "Credit Partner Pro vide
   }
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-navy/30 bg-navy shadow-lift">
+    <div className="overflow-hidden rounded-xl border-2 border-primary bg-card shadow-sm">
       <div className="relative aspect-video w-full bg-navy">
         <div ref={playerContainerRef} className="absolute inset-0" />
         {playerError && <p role="alert" className="absolute inset-x-3 bottom-3 z-10 rounded-md bg-destructive px-3 py-2 text-xs text-destructive-foreground">{playerError}</p>}
         {!playerReady && !playerError && <p className="absolute inset-0 flex items-center justify-center text-sm text-navy-foreground/70">Loading video…</p>}
       </div>
-      <div className="flex items-center gap-3 bg-navy px-3 py-3 text-navy-foreground sm:gap-4 sm:px-4">
+      <div className="flex items-center gap-3 border-t border-border bg-card px-3 py-2.5 text-navy sm:gap-4 sm:px-4">
         <button
           type="button"
           aria-label={isPlaying ? "Pause video" : "Play video"}
           disabled={!playerReady}
           onClick={togglePlayback}
-          className="inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-primary text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-50"
+          className="inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full bg-primary text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-50"
         >
           {isPlaying ? <Pause className="size-4" aria-hidden /> : <Play className="size-4 fill-current" aria-hidden />}
         </button>
-        <span className="shrink-0 text-xs tabular-nums text-navy-foreground/80">
+        <span className="shrink-0 text-xs tabular-nums text-muted-foreground">
           {formatVideoTime(currentTime)} / {formatVideoTime(duration)}
         </span>
         <input
@@ -234,7 +234,7 @@ export function VideoFrame({ id = "9nqlr9s389", title = "Credit Partner Pro vide
             aria-label={isMuted ? "Unmute video" : "Mute video"}
             disabled={!playerReady}
             onClick={toggleMute}
-            className="inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-md text-navy-foreground/80 transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-50"
           >
             {isMuted ? <VolumeX className="size-4" aria-hidden /> : <Volume2 className="size-4" aria-hidden />}
           </button>
@@ -247,7 +247,7 @@ export function VideoFrame({ id = "9nqlr9s389", title = "Credit Partner Pro vide
             value={volume}
             disabled={!playerReady}
             onChange={(event) => changeVolume(Number(event.currentTarget.value))}
-            style={{ background: `linear-gradient(to right, var(--primary) ${volume * 100}%, color-mix(in oklab, var(--navy-foreground) 35%, var(--navy)) ${volume * 100}%)` }}
+            style={{ background: `linear-gradient(to right, var(--primary) ${volume * 100}%, color-mix(in oklab, var(--foreground) 18%, white) ${volume * 100}%)` }}
             className="volume-slider h-2 min-w-0 w-0 cursor-pointer opacity-0 transition-[width,opacity] duration-200 group-hover/volume:w-16 group-hover/volume:opacity-100 group-focus-within/volume:w-16 group-focus-within/volume:opacity-100 disabled:cursor-not-allowed"
           />
         </div>
@@ -256,7 +256,7 @@ export function VideoFrame({ id = "9nqlr9s389", title = "Credit Partner Pro vide
           aria-label="Fullscreen"
           disabled={!playerReady}
           onClick={enterFullscreen}
-          className="inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-md text-navy-foreground/80 transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-50"
+          className="inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-50"
         >
           <Maximize className="size-4" aria-hidden />
         </button>

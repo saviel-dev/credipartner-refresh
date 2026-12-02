@@ -1,15 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { animate, motion, useMotionValue, useReducedMotion, type Variants } from "framer-motion";
 import {
-  Ban, Check, Clock, CreditCard, FileSignature, Gavel, KeyRound, Landmark,
-  Lock, Mail, MapPin, Navigation, Phone, PiggyBank, Scale, ShieldCheck, Wallet, XCircle, Zap,
+  Ban, Check, Clock, CreditCard, FileSignature, Landmark, Mail, MapPin, Navigation,
+  Phone, ShieldCheck, Wallet, Zap,
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { CtaButton, Disclaimer, Eyebrow, LOGO_URL, Reveal, VideoFrame } from "@/components/landing/shared";
 
 const SITE = "https://creditpartnerpro.com";
-const PAGE_TITLE = "CreditPartnerPro.com";
-const PAGE_DESCRIPTION = "For qualified candidates with a credit score of 680 or higher, Credit Partner Pro offers a structured credit partnership opportunity. Eligibility, matching, funding, and earnings are not guaranteed.";
+const PAGE_TITLE = "Credit Partner Pro | Credit Partnership Program";
+const PAGE_DESCRIPTION = "Explore a structured credit partnership program for qualified candidates with a 680+ credit score. Eligibility, matching, funding, and earnings are not guaranteed.";
+const SOCIAL_IMAGE = `${SITE}/images/og-credit-partner-pro.png`;
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -20,9 +21,17 @@ export const Route = createFileRoute("/")({
       { property: "og:description", content: PAGE_DESCRIPTION },
       { property: "og:url", content: `${SITE}/` },
       { property: "og:type", content: "website" },
+      { property: "og:image", content: SOCIAL_IMAGE },
+      { property: "og:image:secure_url", content: SOCIAL_IMAGE },
+      { property: "og:image:type", content: "image/png" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: "Credit Partner Pro — Structured Credit Partnership Program" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: PAGE_TITLE },
       { name: "twitter:description", content: PAGE_DESCRIPTION },
+      { name: "twitter:image", content: SOCIAL_IMAGE },
+      { name: "twitter:image:alt", content: "Credit Partner Pro — Structured Credit Partnership Program" },
     ],
     links: [{ rel: "canonical", href: `${SITE}/` }],
   }),
@@ -128,11 +137,17 @@ function Hero() {
     { title: "Eligibility review", value: "Approx. 1–2 business days", Icon: Clock, position: "left-1/2 -bottom-16 -translate-x-1/2", animation: "animate-float-a", d: 1.5 },
   ];
   return (
-    <section id="top" className="relative overflow-hidden bg-gradient-to-br from-primary/5 via-background to-navy/5 pt-36 pb-16 md:pt-[130px] lg:pt-[146px]">
-      <div aria-hidden className="pointer-events-none absolute -top-32 right-0 size-[520px] rounded-full bg-primary/10 blur-3xl" />
-      <div aria-hidden className="pointer-events-none absolute -bottom-36 -left-24 size-[360px] rounded-full bg-navy/5 blur-3xl" />
-      <div aria-hidden className="pointer-events-none absolute -right-36 top-8 size-[620px] rounded-full border border-primary/10" />
-      <div aria-hidden className="pointer-events-none absolute -right-20 top-24 size-[460px] rounded-full border border-primary/10" />
+    <section id="top" className="relative overflow-hidden bg-white pt-36 pb-16 md:pt-[130px] lg:pt-[146px]">
+      <motion.div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-muted/50 via-white to-white"
+        initial={reduce ? false : { opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={reduce ? { duration: 0 } : { duration: 0.8, delay: 2.1, ease }}
+      >
+        <div className="absolute -left-24 top-8 size-64 rounded-full border border-primary/10 bg-primary/[0.025]" />
+        <div className="absolute -bottom-28 -right-24 size-80 rounded-full border border-primary/10 bg-primary/[0.025]" />
+      </motion.div>
       <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-8 px-4 sm:px-6 lg:grid-cols-2 lg:gap-10 lg:px-8">
         <motion.div variants={container} initial="hidden" animate="show">
           <motion.div variants={item}><Eyebrow>Credit Partner Program</Eyebrow></motion.div>
@@ -153,7 +168,7 @@ function Hero() {
           </motion.ul>
           <motion.div variants={item} className="mt-6 flex flex-wrap items-center gap-4">
             <CtaButton />
-            <a href={`${SITE}/how-we-estimate-potential-earnings/`} className="text-sm font-semibold text-navy underline-offset-4 hover:underline">How We Estimate Potential Earnings</a>
+            <a href={`${SITE}/how-we-estimate-potential-earnings/`} className="hero-underline-link text-sm font-semibold text-navy">How We Estimate Potential Earnings</a>
           </motion.div>
           <motion.div variants={item} className="mt-8 grid max-w-md grid-cols-2 gap-4 border-t border-border pt-4">
             {[
@@ -171,10 +186,6 @@ function Hero() {
         </motion.div>
 
         <div className="relative lg:-translate-y-8">
-          <div aria-hidden className="pointer-events-none absolute -inset-x-6 top-6 bottom-4 rounded-3xl bg-gradient-to-br from-primary/20 via-primary/5 to-navy/10 blur-2xl" />
-          <div aria-hidden className="pointer-events-none absolute -inset-x-3 top-3 bottom-1 z-0 -rotate-2 rounded-3xl border border-primary/20 bg-primary/5" />
-          <div aria-hidden className="pointer-events-none absolute -right-6 top-6 z-0 size-40 rounded-full border-[16px] border-primary/10" />
-          <div aria-hidden className="pointer-events-none absolute -left-5 bottom-8 z-0 size-20 rounded-full bg-primary/10 blur-xl" />
           <motion.div
             className="relative z-10"
             initial={reduce ? false : { opacity: 0, scale: 0.96 }}
@@ -259,8 +270,10 @@ function Advances() {
     { value: "$2,000", label: "First Funding Advance", step: "Step 2", Icon: Landmark, accent: "bg-navy", iconStyle: "bg-navy text-navy-foreground", titleStyle: "text-navy", badgeStyle: "bg-navy/10 text-navy", valueStyle: "text-navy", hoverBorder: "hover:border-navy" },
   ];
   return (
-    <section className="py-24">
-      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+    <section className="relative overflow-hidden bg-gradient-to-b from-muted/50 via-white to-white py-24">
+      <div aria-hidden className="pointer-events-none absolute -left-24 top-8 size-64 rounded-full border border-primary/10 bg-primary/[0.025]" />
+      <div aria-hidden className="pointer-events-none absolute -bottom-28 -right-24 size-80 rounded-full border border-primary/10 bg-primary/[0.025]" />
+      <div className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <Reveal className="text-center">
           <p className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-primary"><Zap className="size-3.5" aria-hidden /> Limited Time Offer: Receive $2,500 in Advances</p>
           <h2 className="mt-5 font-hero text-3xl font-extrabold uppercase tracking-tight text-navy sm:text-4xl">Get Started Today</h2>
@@ -466,44 +479,47 @@ function AssetBenefitIcon({ name, className }: { name: AssetBenefitIconName; cla
 
 function Protection() {
   const items = [
-    { t: "Full Financial Indemnification", d: "Your Entrepreneur is contractually obligated to reimburse you for covered financial losses resulting from defaults on personally guaranteed accounts.", Icon: ShieldCheck },
-    { t: "Security Interest Over Company Assets", d: "You receive a security interest in designated business assets, providing an additional avenue for recovering losses, subject to applicable creditor priorities.", Icon: Lock },
-    { t: "Right to Terminate", d: "If your Entrepreneur fails to meet their obligations, you can terminate the partnership with 30 days’ written notice while retaining your contractual protections.", Icon: XCircle },
-    { t: "Limited Liability", d: "Your responsibilities are limited to the guarantees you expressly accept; your Entrepreneur assumes the business’s operational and financial responsibilities under the agreement.", Icon: Scale },
-    { t: "Private Binding Arbitration", d: "Contractual disputes can be resolved through private, binding arbitration, potentially avoiding lengthy and expensive court proceedings.", Icon: Gavel },
-    { t: "Optional Financial Reserve Account", d: "A dedicated reserve account may be established to help cover loan payments during temporary financial difficulties and protect your credit history.", Icon: PiggyBank },
-    { t: "Protection Against Unauthorized Credit Use", d: "Your credit profile may only be used with your authorization, and unauthorized use gives you contractual rights to seek remedies.", Icon: KeyRound },
-    { t: "Confidentiality Protection", d: "Your personal and financial information is protected by contractual confidentiality provisions and our Privacy Policy.", Icon: Lock },
-    { t: "Federal FCRA Protection", d: "The Fair Credit Reporting Act gives you the right to dispute inaccurate or unauthorized credit reporting and seek corrections or removal when legally justified.", Icon: Landmark },
+    { t: "Full Financial Indemnification", d: "Your Entrepreneur is contractually obligated to reimburse you for covered financial losses resulting from defaults on personally guaranteed accounts." },
+    { t: "Security Interest Over Company Assets", d: "You receive a security interest in designated business assets, providing an additional avenue for recovering losses, subject to applicable creditor priorities." },
+    { t: "Right to Terminate", d: "If your Entrepreneur fails to meet their obligations, you can terminate the partnership with 30 days’ written notice while retaining your contractual protections." },
+    { t: "Limited Liability", d: "Your responsibilities are limited to the guarantees you expressly accept; your Entrepreneur assumes the business’s operational and financial responsibilities under the agreement." },
+    { t: "Private Binding Arbitration", d: "Contractual disputes can be resolved through private, binding arbitration, potentially avoiding lengthy and expensive court proceedings." },
+    { t: "Optional Financial Reserve Account", d: "A dedicated reserve account may be established to help cover loan payments during temporary financial difficulties and protect your credit history." },
+    { t: "Protection Against Unauthorized Credit Use", d: "Your credit profile may only be used with your authorization, and unauthorized use gives you contractual rights to seek remedies." },
+    { t: "Confidentiality Protection", d: "Your personal and financial information is protected by contractual confidentiality provisions and our Privacy Policy." },
+    { t: "Federal FCRA Protection", d: "The Fair Credit Reporting Act gives you the right to dispute inaccurate or unauthorized credit reporting and seek corrections or removal when legally justified." },
   ];
+  const groups = [items.slice(0, 3), items.slice(3, 6), items.slice(6, 9)];
   return (
-    <section id="protection" className="bg-slate-fade py-24">
+    <section id="protection" className="bg-slate-fade py-16 lg:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal className="mx-auto max-w-3xl text-center">
-          <Eyebrow>Your 9 Levels of Protection</Eyebrow>
+          <Eyebrow>
+            <span className="inline-flex items-center gap-2"><ShieldCheck className="size-4" aria-hidden />Your 9 Levels of Protection</span>
+          </Eyebrow>
           <h2 className="mt-3 font-hero text-3xl font-extrabold uppercase tracking-tight text-navy sm:text-4xl">Your Credit. Your Financial Security. Our Commitment.</h2>
-          <p className="mt-5 text-lg leading-relaxed text-muted-foreground">At Credit Partner Pro, protecting your credit and financial interests is our top priority. That’s why every partnership is structured around 9 Levels of Protection, combining legally binding agreements, financial safeguards, and federal consumer rights to help minimize risk and give you greater peace of mind.</p>
+          <p className="mt-3 text-base leading-relaxed text-muted-foreground">At Credit Partner Pro, protecting your credit and financial interests is our top priority. That’s why every partnership is structured around 9 Levels of Protection, combining legally binding agreements, financial safeguards, and federal consumer rights to help minimize risk and give you greater peace of mind.</p>
+          <div aria-hidden className="mx-auto mt-5 h-1 w-16 rounded-full bg-gradient-to-r from-primary/40 via-primary to-navy/70" />
         </Reveal>
-        <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {items.map(({ t, d, Icon }, i) => (
-            <Reveal key={t} delay={(i % 3) * 0.1}>
-              <div className={`protection-card relative flex h-full flex-col p-5 sm:p-6 ${i % 2 ? "is-navy" : ""}`}>
-                <div className="relative z-10 mb-4 flex items-start justify-between gap-3">
-                  <span className="protection-icon-badge">
-                    <Icon className="protection-icon" aria-hidden />
-                  </span>
-                  <span className="protection-level">Level {String(i + 1).padStart(2, "0")}</span>
-                </div>
-                <div className="relative z-10">
-                  <h3 className="font-heading text-[17px] font-bold leading-[1.3] tracking-tight text-navy sm:text-lg">{t}</h3>
-                  <div aria-hidden className="my-2.5 flex items-center gap-1.5">
-                    <span className="h-[3px] w-8 shrink-0 rounded-full bg-primary" />
-                    <span className="h-px flex-1 bg-border" />
-                  </div>
-                  <p className="text-[13px] leading-relaxed text-muted-foreground sm:text-sm">{d}</p>
-                </div>
-                <Icon className="protection-watermark" aria-hidden />
-              </div>
+        <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {groups.map((group, groupIndex) => (
+            <Reveal key={groupIndex} delay={groupIndex * 0.08}>
+              <ol className="relative space-y-0 before:absolute before:bottom-4 before:left-4 before:top-4 before:w-0.5 before:bg-gradient-to-b before:from-primary before:via-primary/35 before:to-primary/10">
+                {group.map(({ t, d }, itemIndex) => {
+                  const level = groupIndex * 3 + itemIndex + 1;
+                  return (
+                    <li key={t} className="group relative grid grid-cols-[2rem_1fr] gap-3 pb-3 last:pb-0">
+                      <span className="relative z-10 inline-flex size-8 items-center justify-center rounded-full bg-gradient-to-br from-primary to-navy font-heading text-[11px] font-extrabold text-white shadow-sm ring-4 ring-background transition-transform duration-200 group-hover:scale-105">
+                        {String(level).padStart(2, "0")}
+                      </span>
+                      <div className="rounded-xl border border-border/70 bg-white/75 px-3 py-2.5 shadow-sm transition-all duration-200 group-hover:-translate-y-0.5 group-hover:border-primary/30 group-hover:bg-white group-hover:shadow-lift">
+                        <h3 className="font-heading text-sm font-bold leading-snug text-navy">{t}</h3>
+                        <p className="mt-1 text-[13px] leading-relaxed text-muted-foreground">{d}</p>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ol>
             </Reveal>
           ))}
         </div>
@@ -526,64 +542,65 @@ function FinalCta() {
       };
 
   return (
-    <section className="py-16 md:py-20" aria-labelledby="cta-main-heading">
+    <section className="bg-slate-fade py-16 md:py-20" aria-labelledby="cta-main-heading">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-        <Reveal>
-          <div className="cta-flat-banner p-3 sm:p-4 lg:p-5">
-            <div aria-hidden className="cta-corner-block-tl" />
-            <div aria-hidden className="cta-corner-block-br" />
-            <div aria-hidden className="cta-dot-matrix cta-dot-matrix-tr hidden sm:block" />
-            <div aria-hidden className="cta-dot-matrix cta-dot-matrix-bl hidden sm:block" />
-            <motion.div
-              variants={ctaContainer}
-              initial="hidden"
-              whileInView="show"
-              viewport={{ once: true, amount: 0.25 }}
-              className="cta-inner-frame relative z-10 flex flex-col items-center px-4 py-7 text-center sm:px-8 sm:py-9 lg:px-12 lg:py-11"
-            >
-              <motion.div variants={ctaItem} className="cta-eyebrow">
-                <span className="cta-eyebrow-icon"><ShieldCheck aria-hidden /></span>
-                <span>Credit Partner Program</span>
-              </motion.div>
-              <motion.h2 variants={ctaItem} id="cta-main-heading" className="max-w-4xl font-hero text-xl font-black uppercase leading-[1.15] tracking-tight text-primary-foreground sm:text-3xl lg:text-4xl">
-                Ready to Put Your Strong Credit to Work?
-              </motion.h2>
-              <motion.p variants={ctaItem} className="relative mx-auto mt-3 max-w-2xl text-sm leading-[1.6] text-primary-foreground/90 sm:mt-4 sm:text-base lg:text-lg">
-                Transform your excellent credit into additional monthly income. Your journey to put your strong credit to work starts with a single click.
-              </motion.p>
-              <motion.div variants={ctaItem} className="relative mt-6 flex flex-col items-center sm:mt-7">
-                <CtaButton className="cta-primary-btn px-6 py-3.5 text-sm font-black tracking-[0.08em] sm:px-7 sm:py-3.5" />
-                <p className="mt-2.5 text-xs italic tracking-wide text-primary-foreground sm:text-[13px]">Earnings vary and may be zero.</p>
-              </motion.div>
-              <motion.div variants={ctaItem} className="cta-trust-strip">
-                <div className="grid w-full max-w-3xl grid-cols-1 gap-2.5 sm:grid-cols-3 sm:gap-3">
-                  <motion.div variants={ctaItem} className="cta-trust-chip">
-                    <span className="cta-trust-icon-box"><Wallet aria-hidden /></span>
-                    <span className="cta-trust-copy text-left">
-                      <span className="cta-trust-title">No Cash Investment</span>
-                      <span className="cta-trust-caption">No cash capital required</span>
-                    </span>
-                  </motion.div>
-                  <motion.div variants={ctaItem} className="cta-trust-chip">
-                    <span className="cta-trust-icon-box"><FileSignature aria-hidden /></span>
-                    <span className="cta-trust-copy text-left">
-                      <span className="cta-trust-title">Written Terms</span>
-                      <span className="cta-trust-caption">Responsibilities documented</span>
-                    </span>
-                  </motion.div>
-                  <motion.div variants={ctaItem} className="cta-trust-chip">
-                    <span className="cta-trust-icon-box"><ShieldCheck aria-hidden /></span>
-                    <span className="cta-trust-copy text-left">
-                      <span className="cta-trust-title">Credit Protections</span>
-                      <span className="cta-trust-caption">Safeguards outlined above</span>
-                    </span>
-                  </motion.div>
-                </div>
-              </motion.div>
+        <div className="relative">
+          <div aria-hidden className="pointer-events-none absolute -left-10 top-1/4 size-56 rounded-full bg-primary/10 opacity-25 blur-[80px]" />
+          <div aria-hidden className="pointer-events-none absolute -right-10 bottom-1/4 size-64 rounded-full bg-navy/10 opacity-20 blur-[80px]" />
+          <div aria-hidden className="pointer-events-none absolute left-1/3 top-1/2 size-40 rounded-full bg-primary/5 opacity-35 blur-[72px]" />
+          <div aria-hidden className="cta-corner-block-tl" />
+          <div aria-hidden className="cta-corner-block-br" />
+          <div aria-hidden className="cta-dot-matrix cta-dot-matrix-tr hidden sm:block" />
+          <div aria-hidden className="cta-dot-matrix cta-dot-matrix-bl hidden sm:block" />
+          <motion.div
+            variants={ctaContainer}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, amount: 0.25 }}
+            className="relative z-10 flex flex-col items-center text-center"
+          >
+            <motion.div variants={ctaItem} className="cta-eyebrow">
+              <span className="cta-eyebrow-icon"><ShieldCheck aria-hidden /></span>
+              <span>Credit Partner Program</span>
             </motion.div>
-          </div>
-        </Reveal>
-        <Reveal className="mt-10">
+            <motion.h2 variants={ctaItem} id="cta-main-heading" className="max-w-4xl font-hero text-xl font-black uppercase leading-[1.15] tracking-tight text-navy sm:text-3xl lg:text-4xl">
+              Ready to Put Your Strong Credit to Work?
+            </motion.h2>
+            <motion.p variants={ctaItem} className="mx-auto mt-3 max-w-2xl text-sm leading-[1.6] text-muted-foreground sm:mt-4 sm:text-base lg:text-lg">
+              Transform your excellent credit into additional monthly income. Your journey to put your strong credit to work starts with a single click.
+            </motion.p>
+            <motion.div variants={ctaItem} className="mt-6 flex flex-col items-center sm:mt-7">
+              <CtaButton className="px-6 py-3.5 text-sm font-black tracking-[0.08em] sm:px-7 sm:py-3.5" />
+              <p className="mt-2.5 text-xs italic tracking-wide text-muted-foreground sm:text-[13px]">Earnings vary and may be zero.</p>
+            </motion.div>
+            <motion.div variants={ctaItem} className="cta-trust-strip">
+              <div className="grid w-full max-w-3xl grid-cols-1 gap-2.5 sm:grid-cols-3 sm:gap-3">
+                <motion.div variants={ctaItem} className="cta-trust-chip">
+                  <span className="cta-trust-icon-box"><Wallet aria-hidden /></span>
+                  <span className="cta-trust-copy text-left">
+                    <span className="cta-trust-title">No Cash Investment</span>
+                    <span className="cta-trust-caption">No cash capital required</span>
+                  </span>
+                </motion.div>
+                <motion.div variants={ctaItem} className="cta-trust-chip">
+                  <span className="cta-trust-icon-box"><FileSignature aria-hidden /></span>
+                  <span className="cta-trust-copy text-left">
+                    <span className="cta-trust-title">Written Terms</span>
+                    <span className="cta-trust-caption">Responsibilities documented</span>
+                  </span>
+                </motion.div>
+                <motion.div variants={ctaItem} className="cta-trust-chip">
+                  <span className="cta-trust-icon-box"><ShieldCheck aria-hidden /></span>
+                  <span className="cta-trust-copy text-left">
+                    <span className="cta-trust-title">Credit Protections</span>
+                    <span className="cta-trust-caption">Safeguards outlined above</span>
+                  </span>
+                </motion.div>
+              </div>
+            </motion.div>
+          </motion.div>
+        </div>
+        <Reveal className="relative z-10 mt-8">
           <div className="rounded-xl border-l-4 border-disclosure-border bg-disclosure p-6 text-sm leading-relaxed text-foreground">
             <p className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-disclosure-border">IMPORTANT DISCLOSURE</p>
             <p>Earnings and funding results are not guaranteed. Earnings vary and may be zero. Any earnings amounts shown are estimates based on the Credit Partner compensation structure and potential funding activity and are not promises of individual results. Matching, lender approval, funding amounts and timing are not guaranteed. Participation involves financial and credit risk. See our{" "}

@@ -12,6 +12,24 @@ import { type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 
+const SITE = "https://creditpartnerpro.com";
+const structuredData = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      name: "Credit Partner Pro",
+      url: SITE,
+      logo: `${SITE}/images/logo.png`,
+    },
+    {
+      "@type": "WebSite",
+      name: "Credit Partner Pro",
+      url: SITE,
+    },
+  ],
+});
+
 function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -74,16 +92,27 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "CreditPartnerPro.com" },
-      { name: "description", content: "Explore structured credit partnership opportunities with Credit Partner Pro. Eligibility, matching, funding, and earnings are not guaranteed." },
+      { title: "Credit Partner Pro | Credit Partnership Program" },
+      { name: "description", content: "Explore a structured credit partnership program for qualified candidates with a 680+ credit score. Eligibility, matching, funding, and earnings are not guaranteed." },
+      { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" },
       { name: "author", content: "Credit Partner Pro" },
       { name: "application-name", content: "Credit Partner Pro" },
       { property: "og:site_name", content: "Credit Partner Pro" },
       { property: "og:locale", content: "en_US" },
       { property: "og:title", content: "Credit Partner Pro | Credit Partnership Program" },
-      { property: "og:description", content: "Explore structured credit partnership opportunities with Credit Partner Pro. Eligibility, matching, funding, and earnings are not guaranteed." },
+      { property: "og:description", content: "Explore a structured credit partnership program for qualified candidates with a 680+ credit score. Eligibility, matching, funding, and earnings are not guaranteed." },
       { property: "og:type", content: "website" },
+      { property: "og:image", content: `${SITE}/images/og-credit-partner-pro.png` },
+      { property: "og:image:secure_url", content: `${SITE}/images/og-credit-partner-pro.png` },
+      { property: "og:image:type", content: "image/png" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: "Credit Partner Pro — Structured Credit Partnership Program" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Credit Partner Pro | Credit Partnership Program" },
+      { name: "twitter:description", content: "Explore a structured credit partnership program for qualified candidates with a 680+ credit score. Eligibility, matching, funding, and earnings are not guaranteed." },
+      { name: "twitter:image", content: `${SITE}/images/og-credit-partner-pro.png` },
+      { name: "twitter:image:alt", content: "Credit Partner Pro — Structured Credit Partnership Program" },
       { name: "theme-color", content: "#0C845F" },
     ],
     links: [
@@ -108,6 +137,7 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="en">
       <head>
         <HeadContent />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredData }} />
       </head>
       <body>
         {children}
