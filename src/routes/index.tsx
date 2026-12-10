@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { animate, motion, useMotionValue, useReducedMotion, type Variants } from "framer-motion";
 import {
   Ban, Check, Clock, CreditCard, FileSignature, Landmark, Mail, MapPin, Navigation,
@@ -168,7 +168,7 @@ function Hero() {
           </motion.ul>
           <motion.div variants={item} className="mt-6 flex flex-wrap items-center gap-4">
             <CtaButton />
-            <a href={`${SITE}/how-we-estimate-potential-earnings/`} className="hero-underline-link text-sm font-semibold text-navy">How We Estimate Potential Earnings</a>
+            <Link to="/how-we-estimate-potential-earnings" className="hero-underline-link text-sm font-semibold text-navy">How We Estimate Potential Earnings</Link>
           </motion.div>
           <motion.div variants={item} className="mt-8 grid max-w-md grid-cols-2 gap-4 border-t border-border pt-4">
             {[
@@ -604,7 +604,7 @@ function FinalCta() {
           <div className="rounded-xl border-l-4 border-disclosure-border bg-disclosure p-6 text-sm leading-relaxed text-foreground">
             <p className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-disclosure-border">IMPORTANT DISCLOSURE</p>
             <p>Earnings and funding results are not guaranteed. Earnings vary and may be zero. Any earnings amounts shown are estimates based on the Credit Partner compensation structure and potential funding activity and are not promises of individual results. Matching, lender approval, funding amounts and timing are not guaranteed. Participation involves financial and credit risk. See our{" "}
-              <a className="font-semibold underline" href={`${SITE}/how-we-estimate-potential-earnings/`}>Earnings Estimate Disclosure</a>,{" "}
+              <Link className="font-semibold underline" to="/how-we-estimate-potential-earnings">Earnings Estimate Disclosure</Link>,{" "}
               <a className="font-semibold underline" href={`${SITE}/ftc-disclosures/`}>FTC Disclosure</a> and{" "}
               <a className="font-semibold underline" href={`${SITE}/terms-of-use/`}>Terms of Use</a> for additional information.</p>
           </div>
@@ -615,8 +615,8 @@ function FinalCta() {
 }
 
 function Footer() {
-  const useful = [["Home", "#top"], ["How This Works", "#work"], ["What You Get", "#why"], ["Referral Program", `${SITE}/referral-program`], ["How We Estimate Potential Earnings", `${SITE}/how-we-estimate-potential-earnings/`]];
-  const legal = [["Support", `${SITE}/support`], ["FTC Disclosures", `${SITE}/ftc-disclosures/`], ["Privacy Policy", `${SITE}/privacy-policy/`], ["Dispute Resolution", `${SITE}/dispute-resolution-process/`], ["Terms of Use", `${SITE}/terms-of-use/`]];
+  const useful = [["Home", "#top"], ["How This Works", "#work"], ["What You Get", "#why"], ["Referral Program", "/referral-program"], ["How We Estimate Potential Earnings", "/how-we-estimate-potential-earnings"]];
+  const legal = [["Support", "/support"], ["FTC Disclosures", `${SITE}/ftc-disclosures/`], ["Privacy Policy", `${SITE}/privacy-policy/`], ["Dispute Resolution", `${SITE}/dispute-resolution-process/`], ["Terms of Use", `${SITE}/terms-of-use/`]];
   return (
     <footer className="border-t border-border bg-muted">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 md:grid-cols-2 lg:grid-cols-4 lg:px-8">
@@ -628,7 +628,19 @@ function Footer() {
           <div key={h as string}>
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-navy">{h as string}</p>
             <ul className="mt-4 space-y-2.5 text-sm">
-              {(links as string[][]).map(([l, href]) => <li key={l}><a href={href} className="text-muted-foreground transition-colors hover:text-primary">{l}</a></li>)}
+              {(links as string[][]).map(([l, href]) => (
+                <li key={l}>
+                  {href === "/referral-program" ? (
+                    <Link to="/referral-program" className="text-muted-foreground transition-colors hover:text-primary">{l}</Link>
+                  ) : href === "/how-we-estimate-potential-earnings" ? (
+                    <Link to="/how-we-estimate-potential-earnings" className="text-muted-foreground transition-colors hover:text-primary">{l}</Link>
+                  ) : href === "/support" ? (
+                    <Link to="/support" className="text-muted-foreground transition-colors hover:text-primary">{l}</Link>
+                  ) : (
+                    <a href={href} className="text-muted-foreground transition-colors hover:text-primary">{l}</a>
+                  )}
+                </li>
+              ))}
             </ul>
           </div>
         ))}

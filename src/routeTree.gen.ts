@@ -10,11 +10,30 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as HowWeEstimatePotentialEarningsRouteImport } from './routes/how-we-estimate-potential-earnings'
+import { Route as ReferralProgramRouteImport } from './routes/referral-program'
+import { Route as SupportRouteImport } from './routes/support'
 import { Route as ThankYouRouteImport } from './routes/thank-you'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HowWeEstimatePotentialEarningsRoute =
+  HowWeEstimatePotentialEarningsRouteImport.update({
+    id: '/how-we-estimate-potential-earnings',
+    path: '/how-we-estimate-potential-earnings',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ReferralProgramRoute = ReferralProgramRouteImport.update({
+  id: '/referral-program',
+  path: '/referral-program',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SupportRoute = SupportRouteImport.update({
+  id: '/support',
+  path: '/support',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ThankYouRoute = ThankYouRouteImport.update({
@@ -25,27 +44,55 @@ const ThankYouRoute = ThankYouRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/how-we-estimate-potential-earnings': typeof HowWeEstimatePotentialEarningsRoute
+  '/referral-program': typeof ReferralProgramRoute
+  '/support': typeof SupportRoute
   '/thank-you': typeof ThankYouRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/how-we-estimate-potential-earnings': typeof HowWeEstimatePotentialEarningsRoute
+  '/referral-program': typeof ReferralProgramRoute
+  '/support': typeof SupportRoute
   '/thank-you': typeof ThankYouRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/how-we-estimate-potential-earnings': typeof HowWeEstimatePotentialEarningsRoute
+  '/referral-program': typeof ReferralProgramRoute
+  '/support': typeof SupportRoute
   '/thank-you': typeof ThankYouRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/thank-you'
+  fullPaths:
+    | '/'
+    | '/how-we-estimate-potential-earnings'
+    | '/referral-program'
+    | '/support'
+    | '/thank-you'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/thank-you'
-  id: '__root__' | '/' | '/thank-you'
+  to:
+    | '/'
+    | '/how-we-estimate-potential-earnings'
+    | '/referral-program'
+    | '/support'
+    | '/thank-you'
+  id:
+    | '__root__'
+    | '/'
+    | '/how-we-estimate-potential-earnings'
+    | '/referral-program'
+    | '/support'
+    | '/thank-you'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  HowWeEstimatePotentialEarningsRoute: typeof HowWeEstimatePotentialEarningsRoute
+  ReferralProgramRoute: typeof ReferralProgramRoute
+  SupportRoute: typeof SupportRoute
   ThankYouRoute: typeof ThankYouRoute
 }
 
@@ -56,6 +103,27 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/how-we-estimate-potential-earnings': {
+      id: '/how-we-estimate-potential-earnings'
+      path: '/how-we-estimate-potential-earnings'
+      fullPath: '/how-we-estimate-potential-earnings'
+      preLoaderRoute: typeof HowWeEstimatePotentialEarningsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/referral-program': {
+      id: '/referral-program'
+      path: '/referral-program'
+      fullPath: '/referral-program'
+      preLoaderRoute: typeof ReferralProgramRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/support': {
+      id: '/support'
+      path: '/support'
+      fullPath: '/support'
+      preLoaderRoute: typeof SupportRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/thank-you': {
@@ -70,6 +138,9 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  HowWeEstimatePotentialEarningsRoute: HowWeEstimatePotentialEarningsRoute,
+  ReferralProgramRoute: ReferralProgramRoute,
+  SupportRoute: SupportRoute,
   ThankYouRoute: ThankYouRoute,
 }
 export const routeTree = rootRouteImport

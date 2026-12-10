@@ -31,3 +31,8 @@ rules/*
 *.njsproj
 *.sln
 *.sw?
+# Local notes & exports
+site/
+plugins/
+modulos de crear.md
+ver.png

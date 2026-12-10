@@ -14,4 +14,28 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
+
+  it("matches a page for /referral-program instead of falling back to not found", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    const matches = router.matchRoutes("/referral-program");
+
+    expect(matches.at(-1)?.routeId).toBe("/referral-program");
+  });
+
+  it("matches a page for /how-we-estimate-potential-earnings instead of falling back to not found", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    const matches = router.matchRoutes("/how-we-estimate-potential-earnings");
+
+    expect(matches.at(-1)?.routeId).toBe("/how-we-estimate-potential-earnings");
+  });
+
+  it("matches a page for /support instead of falling back to not found", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    const matches = router.matchRoutes("/support");
+
+    expect(matches.at(-1)?.routeId).toBe("/support");
+  });
 });
