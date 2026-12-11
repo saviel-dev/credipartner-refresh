@@ -605,8 +605,8 @@ function FinalCta() {
             <p className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-disclosure-border">IMPORTANT DISCLOSURE</p>
             <p>Earnings and funding results are not guaranteed. Earnings vary and may be zero. Any earnings amounts shown are estimates based on the Credit Partner compensation structure and potential funding activity and are not promises of individual results. Matching, lender approval, funding amounts and timing are not guaranteed. Participation involves financial and credit risk. See our{" "}
               <Link className="font-semibold underline" to="/how-we-estimate-potential-earnings">Earnings Estimate Disclosure</Link>,{" "}
-              <a className="font-semibold underline" href={`${SITE}/ftc-disclosures/`}>FTC Disclosure</a> and{" "}
-              <a className="font-semibold underline" href={`${SITE}/terms-of-use/`}>Terms of Use</a> for additional information.</p>
+              <Link className="font-semibold underline" to="/ftc-disclosures">FTC Disclosure</Link> and{" "}
+              <Link className="font-semibold underline" to="/terms-of-use">Terms of Use</Link> for additional information.</p>
           </div>
         </Reveal>
       </div>
@@ -616,7 +616,7 @@ function FinalCta() {
 
 function Footer() {
   const useful = [["Home", "#top"], ["How This Works", "#work"], ["What You Get", "#why"], ["Referral Program", "/referral-program"], ["How We Estimate Potential Earnings", "/how-we-estimate-potential-earnings"]];
-  const legal = [["Support", "/support"], ["FTC Disclosures", `${SITE}/ftc-disclosures/`], ["Privacy Policy", `${SITE}/privacy-policy/`], ["Dispute Resolution", `${SITE}/dispute-resolution-process/`], ["Terms of Use", `${SITE}/terms-of-use/`]];
+  const legal = [["Support", "/support"], ["FTC Disclosures", "/ftc-disclosures"], ["Privacy Policy", "/privacy-policy"], ["Dispute Resolution", "/dispute-resolution"], ["Terms of Use", "/terms-of-use"]];
   return (
     <footer className="border-t border-border bg-muted">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 md:grid-cols-2 lg:grid-cols-4 lg:px-8">
@@ -636,6 +636,14 @@ function Footer() {
                     <Link to="/how-we-estimate-potential-earnings" className="text-muted-foreground transition-colors hover:text-primary">{l}</Link>
                   ) : href === "/support" ? (
                     <Link to="/support" className="text-muted-foreground transition-colors hover:text-primary">{l}</Link>
+                  ) : href === "/ftc-disclosures" ? (
+                    <Link to="/ftc-disclosures" className="text-muted-foreground transition-colors hover:text-primary">{l}</Link>
+                  ) : href === "/privacy-policy" ? (
+                    <Link to="/privacy-policy" className="text-muted-foreground transition-colors hover:text-primary">{l}</Link>
+                  ) : href === "/dispute-resolution" ? (
+                    <Link to="/dispute-resolution" className="text-muted-foreground transition-colors hover:text-primary">{l}</Link>
+                  ) : href === "/terms-of-use" ? (
+                    <Link to="/terms-of-use" className="text-muted-foreground transition-colors hover:text-primary">{l}</Link>
                   ) : (
                     <a href={href} className="text-muted-foreground transition-colors hover:text-primary">{l}</a>
                   )}

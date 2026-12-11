@@ -10,14 +10,28 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DisputeResolutionRouteImport } from './routes/dispute-resolution'
+import { Route as FtcDisclosuresRouteImport } from './routes/ftc-disclosures'
 import { Route as HowWeEstimatePotentialEarningsRouteImport } from './routes/how-we-estimate-potential-earnings'
+import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as ReferralProgramRouteImport } from './routes/referral-program'
 import { Route as SupportRouteImport } from './routes/support'
+import { Route as TermsOfUseRouteImport } from './routes/terms-of-use'
 import { Route as ThankYouRouteImport } from './routes/thank-you'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DisputeResolutionRoute = DisputeResolutionRouteImport.update({
+  id: '/dispute-resolution',
+  path: '/dispute-resolution',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FtcDisclosuresRoute = FtcDisclosuresRouteImport.update({
+  id: '/ftc-disclosures',
+  path: '/ftc-disclosures',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HowWeEstimatePotentialEarningsRoute =
@@ -26,6 +40,11 @@ const HowWeEstimatePotentialEarningsRoute =
     path: '/how-we-estimate-potential-earnings',
     getParentRoute: () => rootRouteImport,
   } as any)
+const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
+  id: '/privacy-policy',
+  path: '/privacy-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ReferralProgramRoute = ReferralProgramRouteImport.update({
   id: '/referral-program',
   path: '/referral-program',
@@ -36,6 +55,11 @@ const SupportRoute = SupportRouteImport.update({
   path: '/support',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TermsOfUseRoute = TermsOfUseRouteImport.update({
+  id: '/terms-of-use',
+  path: '/terms-of-use',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ThankYouRoute = ThankYouRouteImport.update({
   id: '/thank-you',
   path: '/thank-you',
@@ -44,55 +68,83 @@ const ThankYouRoute = ThankYouRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/dispute-resolution': typeof DisputeResolutionRoute
+  '/ftc-disclosures': typeof FtcDisclosuresRoute
   '/how-we-estimate-potential-earnings': typeof HowWeEstimatePotentialEarningsRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
   '/referral-program': typeof ReferralProgramRoute
   '/support': typeof SupportRoute
+  '/terms-of-use': typeof TermsOfUseRoute
   '/thank-you': typeof ThankYouRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/dispute-resolution': typeof DisputeResolutionRoute
+  '/ftc-disclosures': typeof FtcDisclosuresRoute
   '/how-we-estimate-potential-earnings': typeof HowWeEstimatePotentialEarningsRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
   '/referral-program': typeof ReferralProgramRoute
   '/support': typeof SupportRoute
+  '/terms-of-use': typeof TermsOfUseRoute
   '/thank-you': typeof ThankYouRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/dispute-resolution': typeof DisputeResolutionRoute
+  '/ftc-disclosures': typeof FtcDisclosuresRoute
   '/how-we-estimate-potential-earnings': typeof HowWeEstimatePotentialEarningsRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
   '/referral-program': typeof ReferralProgramRoute
   '/support': typeof SupportRoute
+  '/terms-of-use': typeof TermsOfUseRoute
   '/thank-you': typeof ThankYouRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/dispute-resolution'
+    | '/ftc-disclosures'
     | '/how-we-estimate-potential-earnings'
+    | '/privacy-policy'
     | '/referral-program'
     | '/support'
+    | '/terms-of-use'
     | '/thank-you'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/dispute-resolution'
+    | '/ftc-disclosures'
     | '/how-we-estimate-potential-earnings'
+    | '/privacy-policy'
     | '/referral-program'
     | '/support'
+    | '/terms-of-use'
     | '/thank-you'
   id:
     | '__root__'
     | '/'
+    | '/dispute-resolution'
+    | '/ftc-disclosures'
     | '/how-we-estimate-potential-earnings'
+    | '/privacy-policy'
     | '/referral-program'
     | '/support'
+    | '/terms-of-use'
     | '/thank-you'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DisputeResolutionRoute: typeof DisputeResolutionRoute
+  FtcDisclosuresRoute: typeof FtcDisclosuresRoute
   HowWeEstimatePotentialEarningsRoute: typeof HowWeEstimatePotentialEarningsRoute
+  PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   ReferralProgramRoute: typeof ReferralProgramRoute
   SupportRoute: typeof SupportRoute
+  TermsOfUseRoute: typeof TermsOfUseRoute
   ThankYouRoute: typeof ThankYouRoute
 }
 
@@ -105,11 +157,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/dispute-resolution': {
+      id: '/dispute-resolution'
+      path: '/dispute-resolution'
+      fullPath: '/dispute-resolution'
+      preLoaderRoute: typeof DisputeResolutionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ftc-disclosures': {
+      id: '/ftc-disclosures'
+      path: '/ftc-disclosures'
+      fullPath: '/ftc-disclosures'
+      preLoaderRoute: typeof FtcDisclosuresRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/how-we-estimate-potential-earnings': {
       id: '/how-we-estimate-potential-earnings'
       path: '/how-we-estimate-potential-earnings'
       fullPath: '/how-we-estimate-potential-earnings'
       preLoaderRoute: typeof HowWeEstimatePotentialEarningsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy-policy': {
+      id: '/privacy-policy'
+      path: '/privacy-policy'
+      fullPath: '/privacy-policy'
+      preLoaderRoute: typeof PrivacyPolicyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/referral-program': {
@@ -126,6 +199,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SupportRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/terms-of-use': {
+      id: '/terms-of-use'
+      path: '/terms-of-use'
+      fullPath: '/terms-of-use'
+      preLoaderRoute: typeof TermsOfUseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/thank-you': {
       id: '/thank-you'
       path: '/thank-you'
@@ -138,9 +218,13 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DisputeResolutionRoute: DisputeResolutionRoute,
+  FtcDisclosuresRoute: FtcDisclosuresRoute,
   HowWeEstimatePotentialEarningsRoute: HowWeEstimatePotentialEarningsRoute,
+  PrivacyPolicyRoute: PrivacyPolicyRoute,
   ReferralProgramRoute: ReferralProgramRoute,
   SupportRoute: SupportRoute,
+  TermsOfUseRoute: TermsOfUseRoute,
   ThankYouRoute: ThankYouRoute,
 }
 export const routeTree = rootRouteImport

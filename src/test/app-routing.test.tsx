@@ -38,4 +38,36 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).toBe("/support");
   });
+
+  it("matches a page for /ftc-disclosures instead of falling back to not found", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    const matches = router.matchRoutes("/ftc-disclosures");
+
+    expect(matches.at(-1)?.routeId).toBe("/ftc-disclosures");
+  });
+
+  it("matches a page for /privacy-policy instead of falling back to not found", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    const matches = router.matchRoutes("/privacy-policy");
+
+    expect(matches.at(-1)?.routeId).toBe("/privacy-policy");
+  });
+
+  it("matches a page for /dispute-resolution instead of falling back to not found", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    const matches = router.matchRoutes("/dispute-resolution");
+
+    expect(matches.at(-1)?.routeId).toBe("/dispute-resolution");
+  });
+
+  it("matches a page for /terms-of-use instead of falling back to not found", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    const matches = router.matchRoutes("/terms-of-use");
+
+    expect(matches.at(-1)?.routeId).toBe("/terms-of-use");
+  });
 });

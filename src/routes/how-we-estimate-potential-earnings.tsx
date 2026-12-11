@@ -668,13 +668,13 @@ function ImportantDisclosure() {
                 Earnings Estimate Disclosure
               </a>
               ,{" "}
-              <a className="font-semibold underline" href={`${SITE}/ftc-disclosures/`}>
+              <Link className="font-semibold underline" to="/ftc-disclosures">
                 FTC Disclosure
-              </a>{" "}
+              </Link>{" "}
               and{" "}
-              <a className="font-semibold underline" href={`${SITE}/terms-of-use/`}>
+              <Link className="font-semibold underline" to="/terms-of-use">
                 Terms of Use
-              </a>{" "}
+              </Link>{" "}
               for additional information.
             </p>
           </div>
@@ -685,13 +685,6 @@ function ImportantDisclosure() {
 }
 
 function EstimateFooter() {
-  const legal = [
-    ["FTC Disclosures", `${SITE}/ftc-disclosures/`],
-    ["Privacy Policy", `${SITE}/privacy-policy/`],
-    ["Dispute Resolution", `${SITE}/dispute-resolution-process/`],
-    ["Terms of Use", `${SITE}/terms-of-use/`],
-  ];
-
   return (
     <footer className="border-t-2 border-border bg-muted">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 md:grid-cols-2 lg:grid-cols-4 lg:px-8">
@@ -744,13 +737,26 @@ function EstimateFooter() {
                 Support
               </Link>
             </li>
-            {legal.map(([label, href]) => (
-              <li key={label}>
-                <a href={href} className="text-muted-foreground transition-colors hover:text-primary">
-                  {label}
-                </a>
-              </li>
-            ))}
+            <li>
+              <Link to="/ftc-disclosures" className="text-muted-foreground transition-colors hover:text-primary">
+                FTC Disclosures
+              </Link>
+            </li>
+            <li>
+              <Link to="/privacy-policy" className="text-muted-foreground transition-colors hover:text-primary">
+                Privacy Policy
+              </Link>
+            </li>
+            <li>
+              <Link to="/dispute-resolution" className="text-muted-foreground transition-colors hover:text-primary">
+                Dispute Resolution
+              </Link>
+            </li>
+            <li>
+              <Link to="/terms-of-use" className="text-muted-foreground transition-colors hover:text-primary">
+                Terms of Use
+              </Link>
+            </li>
           </ul>
         </div>
 
