@@ -286,46 +286,12 @@ function SignupProcessHero() {
   return (
     <section
       id="top"
-      className="relative overflow-hidden border-b-2 border-border bg-gradient-to-br from-primary/[0.11] via-white to-navy/[0.08] pt-32 pb-12 text-foreground md:pt-[124px] md:pb-14 lg:pt-[132px] lg:pb-16"
+      className="relative overflow-hidden border-b border-border bg-gradient-to-b from-[#F5F8FA] via-[#F7FAF9] to-[#F3F8F6] pt-32 pb-12 text-foreground md:pt-[124px] md:pb-14 lg:pt-[132px] lg:pb-16"
     >
-      {/* Crisp Architectural Flat Background Decoration */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden opacity-55">
-        {/* Subtle technical dot grid */}
-        <div
-          className="absolute inset-0 opacity-40"
-          style={{
-            backgroundImage:
-              "radial-gradient(color-mix(in oklab, var(--navy) 14%, transparent) 1.2px, transparent 1.2px)",
-            backgroundSize: "24px 24px",
-            maskImage: "radial-gradient(ellipse 85% 80% at 50% 45%, black 35%, transparent 100%)",
-            WebkitMaskImage:
-              "radial-gradient(ellipse 85% 80% at 50% 45%, black 35%, transparent 100%)",
-          }}
-        />
-
-        {/* Top-right layered flat geometric rings */}
-        <motion.div
-          animate={reduce ? {} : { y: [0, -8, 0] }}
-          transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute -top-24 -right-20 size-80 rounded-full border-2 border-primary/15 bg-primary/[0.04]"
-        />
-        <div className="absolute -top-10 -right-6 size-48 rounded-full border-2 border-navy/10" />
-
-        {/* Bottom-left crisp angled flat band & accent square */}
-        <motion.div
-          animate={reduce ? {} : { y: [0, 6, 0] }}
-          transition={{ duration: 11, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute -bottom-20 -left-16 size-64 rotate-12 rounded-3xl border-2 border-navy/10 bg-navy/[0.03]"
-        />
-        <div className="absolute bottom-8 left-8 hidden size-16 -rotate-6 rounded-xl border-2 border-primary/20 lg:block" />
-
-        {/* Subtle geometric crosshairs / diamond ticks */}
-        <span className="absolute top-36 left-[6%] hidden size-3 rotate-45 border-2 border-primary/35 lg:block" />
-        <span className="absolute right-[48%] bottom-10 hidden size-2.5 rotate-45 bg-primary/30 lg:block" />
-        <span className="absolute top-44 right-[5%] hidden size-3.5 rounded-full border-2 border-navy/20 lg:block" />
-
-        {/* Bottom accent hairline gradient */}
-        <div className="absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-primary/60 via-navy/25 to-primary/60" />
+      {/* Minimal Soft Circles Background (matching Program Terms & Privacy aesthetic) */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="absolute -left-28 top-14 size-[260px] rounded-full border border-navy/[0.06] bg-navy/[0.018] sm:size-[320px]" />
+        <div className="absolute -right-24 -bottom-24 size-[300px] rounded-full border border-primary/[0.09] bg-primary/[0.024] sm:size-[390px]" />
       </div>
 
       <motion.div
@@ -391,20 +357,14 @@ function SignupProcessHero() {
             </p>
           </motion.div>
 
-          {/* Right Video Column (Clean Focus with Subtle Flat Frame Accent) */}
-          <motion.div variants={item} className="relative lg:col-span-6">
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-0 hidden translate-x-3 translate-y-3 rounded-xl border-2 border-primary/12 bg-primary/[0.035] sm:block"
+          {/* Right Video Column */}
+          <motion.div variants={item} className="lg:col-span-6">
+            <VideoFrame
+              id="nboyw43q5p"
+              seo={false}
+              aspect="1.7777777777777777"
+              title="Quick Credit Verification video"
             />
-            <div className="relative">
-              <VideoFrame
-                id="nboyw43q5p"
-                seo={false}
-                aspect="1.7777777777777777"
-                title="Quick Credit Verification video"
-              />
-            </div>
           </motion.div>
         </div>
       </motion.div>
