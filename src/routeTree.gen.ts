@@ -14,6 +14,7 @@ import { Route as DisputeResolutionRouteImport } from './routes/dispute-resoluti
 import { Route as FtcDisclosuresRouteImport } from './routes/ftc-disclosures'
 import { Route as HowWeEstimatePotentialEarningsRouteImport } from './routes/how-we-estimate-potential-earnings'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
+import { Route as QuickCreditVerificationRouteImport } from './routes/quick-credit-verification'
 import { Route as ReferralProgramRouteImport } from './routes/referral-program'
 import { Route as SupportRouteImport } from './routes/support'
 import { Route as TermsOfUseRouteImport } from './routes/terms-of-use'
@@ -45,6 +46,11 @@ const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
   path: '/privacy-policy',
   getParentRoute: () => rootRouteImport,
 } as any)
+const QuickCreditVerificationRoute = QuickCreditVerificationRouteImport.update({
+  id: '/quick-credit-verification',
+  path: '/quick-credit-verification',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ReferralProgramRoute = ReferralProgramRouteImport.update({
   id: '/referral-program',
   path: '/referral-program',
@@ -72,6 +78,7 @@ export interface FileRoutesByFullPath {
   '/ftc-disclosures': typeof FtcDisclosuresRoute
   '/how-we-estimate-potential-earnings': typeof HowWeEstimatePotentialEarningsRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
+  '/quick-credit-verification': typeof QuickCreditVerificationRoute
   '/referral-program': typeof ReferralProgramRoute
   '/support': typeof SupportRoute
   '/terms-of-use': typeof TermsOfUseRoute
@@ -83,6 +90,7 @@ export interface FileRoutesByTo {
   '/ftc-disclosures': typeof FtcDisclosuresRoute
   '/how-we-estimate-potential-earnings': typeof HowWeEstimatePotentialEarningsRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
+  '/quick-credit-verification': typeof QuickCreditVerificationRoute
   '/referral-program': typeof ReferralProgramRoute
   '/support': typeof SupportRoute
   '/terms-of-use': typeof TermsOfUseRoute
@@ -95,6 +103,7 @@ export interface FileRoutesById {
   '/ftc-disclosures': typeof FtcDisclosuresRoute
   '/how-we-estimate-potential-earnings': typeof HowWeEstimatePotentialEarningsRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
+  '/quick-credit-verification': typeof QuickCreditVerificationRoute
   '/referral-program': typeof ReferralProgramRoute
   '/support': typeof SupportRoute
   '/terms-of-use': typeof TermsOfUseRoute
@@ -108,6 +117,7 @@ export interface FileRouteTypes {
     | '/ftc-disclosures'
     | '/how-we-estimate-potential-earnings'
     | '/privacy-policy'
+    | '/quick-credit-verification'
     | '/referral-program'
     | '/support'
     | '/terms-of-use'
@@ -119,6 +129,7 @@ export interface FileRouteTypes {
     | '/ftc-disclosures'
     | '/how-we-estimate-potential-earnings'
     | '/privacy-policy'
+    | '/quick-credit-verification'
     | '/referral-program'
     | '/support'
     | '/terms-of-use'
@@ -130,6 +141,7 @@ export interface FileRouteTypes {
     | '/ftc-disclosures'
     | '/how-we-estimate-potential-earnings'
     | '/privacy-policy'
+    | '/quick-credit-verification'
     | '/referral-program'
     | '/support'
     | '/terms-of-use'
@@ -142,6 +154,7 @@ export interface RootRouteChildren {
   FtcDisclosuresRoute: typeof FtcDisclosuresRoute
   HowWeEstimatePotentialEarningsRoute: typeof HowWeEstimatePotentialEarningsRoute
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
+  QuickCreditVerificationRoute: typeof QuickCreditVerificationRoute
   ReferralProgramRoute: typeof ReferralProgramRoute
   SupportRoute: typeof SupportRoute
   TermsOfUseRoute: typeof TermsOfUseRoute
@@ -185,6 +198,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivacyPolicyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/quick-credit-verification': {
+      id: '/quick-credit-verification'
+      path: '/quick-credit-verification'
+      fullPath: '/quick-credit-verification'
+      preLoaderRoute: typeof QuickCreditVerificationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/referral-program': {
       id: '/referral-program'
       path: '/referral-program'
@@ -222,6 +242,7 @@ const rootRouteChildren: RootRouteChildren = {
   FtcDisclosuresRoute: FtcDisclosuresRoute,
   HowWeEstimatePotentialEarningsRoute: HowWeEstimatePotentialEarningsRoute,
   PrivacyPolicyRoute: PrivacyPolicyRoute,
+  QuickCreditVerificationRoute: QuickCreditVerificationRoute,
   ReferralProgramRoute: ReferralProgramRoute,
   SupportRoute: SupportRoute,
   TermsOfUseRoute: TermsOfUseRoute,

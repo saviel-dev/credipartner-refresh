@@ -244,7 +244,7 @@ function FtcDisclosuresPage() {
       <DisclosuresNav activeSection={activeNavSection} />
       <main>
         <PrintDocumentHeader />
-        <DisclosuresHero reviewedIds={reviewedIds} />
+        <DisclosuresHero />
         <DisclosuresBody
           activeDisclosureId={activeDisclosureId}
           reviewedIds={reviewedIds}
@@ -399,9 +399,8 @@ function PrintDocumentHeader() {
   );
 }
 
-function DisclosuresHero({ reviewedIds }: { reviewedIds: string[] }) {
+function DisclosuresHero() {
   const reduce = useReducedMotion();
-  const reviewedCount = reviewedIds.length;
   const totalCount = DISCLOSURES.length;
 
   const container: Variants = { hidden: {}, show: { transition: { staggerChildren: 0.07 } } };
@@ -485,38 +484,6 @@ function DisclosuresHero({ reviewedIds }: { reviewedIds: string[] }) {
                 </motion.a>
               </motion.div>
             </div>
-
-            {/* Interactive 11-Segment Flat Reading Tracker */}
-            <motion.div variants={item} className="mt-5 border-t-2 border-border pt-4">
-              <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold">
-                <span className="uppercase tracking-[0.14em] text-navy/75">
-                  Quick Jump &amp; Review Progress (01 – 11)
-                </span>
-                <span className="text-primary">
-                  {reviewedCount} of {totalCount} marked reviewed
-                </span>
-              </div>
-
-              <div className="mt-2.5 grid grid-cols-6 gap-1.5 sm:grid-cols-11">
-                {DISCLOSURES.map((d) => {
-                  const isReviewed = reviewedIds.includes(d.id);
-                  return (
-                    <a
-                      key={d.id}
-                      href={`#${d.id}`}
-                      title={`${d.number}. ${d.title}`}
-                      className={`flex items-center justify-center rounded-md border-2 py-1 font-mono text-[11px] font-extrabold transition-colors ${
-                        isReviewed
-                          ? "border-primary bg-primary text-primary-foreground"
-                          : "border-border bg-white text-navy hover:border-navy hover:bg-navy hover:text-white"
-                      }`}
-                    >
-                      {String(d.number).padStart(2, "0")}
-                    </a>
-                  );
-                })}
-              </div>
-            </motion.div>
           </div>
         </div>
       </motion.div>
@@ -804,7 +771,7 @@ function DisclosuresFooter() {
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 md:grid-cols-2 lg:grid-cols-4 lg:px-8">
         <div>
           <img src={LOGO_URL} alt="Credit Partner Pro" className="h-12 w-auto object-contain" loading="lazy" />
-          <p className="mt-4 text-justify text-sm leading-relaxed text-muted-foreground">
+          <p className="mt-4 text-left text-sm leading-relaxed text-muted-foreground">
             Connecting credit partners with entrepreneurs through structured, responsible partnerships.
           </p>
         </div>

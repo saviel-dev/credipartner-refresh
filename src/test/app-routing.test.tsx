@@ -70,4 +70,12 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).toBe("/terms-of-use");
   });
+
+  it("matches a page for /quick-credit-verification instead of falling back to not found", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    const matches = router.matchRoutes("/quick-credit-verification");
+
+    expect(matches.at(-1)?.routeId).toBe("/quick-credit-verification");
+  });
 });

@@ -1511,7 +1511,7 @@ function ReferralFooter() {
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 md:grid-cols-2 lg:grid-cols-4 lg:px-8">
         <div>
           <img src={LOGO_URL} alt="Credit Partner Pro" className="h-12 w-auto object-contain" loading="lazy" />
-          <p className="mt-4 text-justify text-sm leading-relaxed text-muted-foreground">
+          <p className="mt-4 text-left text-sm leading-relaxed text-muted-foreground">
             Connecting credit partners with entrepreneurs through structured, responsible partnerships.
           </p>
         </div>

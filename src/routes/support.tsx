@@ -27,7 +27,7 @@ import {
   X,
 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
-import { LOGO_URL, Reveal, SIGN_UP_URL } from "@/components/landing/shared";
+import { LOGO_URL, Reveal } from "@/components/landing/shared";
 
 const SITE = "https://creditpartnerpro.com";
 const PAGE_TITLE = "Support | Credit Partner Pro";
@@ -796,16 +796,20 @@ function StillHaveQuestionsCta() {
           </p>
 
           <div className="mt-6">
-            <motion.a
-              href={SIGN_UP_URL}
+            <motion.div
+              className="inline-block"
               whileHover={reduce ? {} : { y: -2 }}
               whileTap={reduce ? {} : { scale: 0.98 }}
               transition={springSnappy}
-              className="group inline-flex items-center justify-center gap-2 rounded-lg border-2 border-white bg-white px-7 py-3 font-heading text-xs font-extrabold uppercase tracking-wider text-navy transition-colors hover:bg-navy hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:text-sm"
             >
-              Book Welcome Call!
-              <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden />
-            </motion.a>
+              <Link
+                to="/quick-credit-verification"
+                className="group inline-flex items-center justify-center gap-2 rounded-lg border-2 border-white bg-white px-7 py-3 font-heading text-xs font-extrabold uppercase tracking-wider text-navy transition-colors hover:bg-navy hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:text-sm"
+              >
+                Book Welcome Call!
+                <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden />
+              </Link>
+            </motion.div>
           </div>
         </Reveal>
       </div>
@@ -853,7 +857,7 @@ function SupportFooter() {
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 md:grid-cols-2 lg:grid-cols-4 lg:px-8">
         <div>
           <img src={LOGO_URL} alt="Credit Partner Pro" className="h-12 w-auto object-contain" loading="lazy" />
-          <p className="mt-4 text-justify text-sm leading-relaxed text-muted-foreground">
+          <p className="mt-4 text-left text-sm leading-relaxed text-muted-foreground">
             Connecting credit partners with entrepreneurs through structured, responsible partnerships.
           </p>
         </div>
