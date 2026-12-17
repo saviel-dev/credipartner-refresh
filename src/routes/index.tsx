@@ -604,8 +604,8 @@ function Process() {
       icon: "videoMeeting",
     },
     {
-      t: "Funding Process Support",
-      d: "Get guidance as the funding process moves forward.",
+      t: "Start Earning",
+      d: "Begin the funding process and start earning monthly income.",
       icon: "bankSupport",
     },
   ] as const;

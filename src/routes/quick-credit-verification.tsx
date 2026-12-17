@@ -145,6 +145,7 @@ function QuickCreditVerificationPage() {
 
   return (
     <div className="min-h-screen bg-background font-sans text-foreground">
+      <div aria-hidden className="pointer-events-none fixed inset-0 z-[60] animate-blur-in" />
       <VerificationNav activeSection={activeSection} />
       <main>
         <SignupProcessHero />
@@ -210,7 +211,7 @@ function VerificationNav({ activeSection }: { activeSection: string }) {
       </div>
 
       <header
-        className={`site-nav fixed inset-x-0 z-50 border-b-2 border-border bg-white ${isScrolled ? "top-0" : "top-12 md:top-[34px]"}`}
+        className={`site-nav fixed inset-x-0 z-50 border-b border-border/70 bg-background/85 backdrop-blur-md ${isScrolled ? "top-0" : "top-12 md:top-[34px]"}`}
       >
         <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           <Link to="/" className="shrink-0">
@@ -222,7 +223,7 @@ function VerificationNav({ activeSection }: { activeSection: string }) {
           </Link>
 
           <nav
-            className="hidden items-center gap-6 text-sm font-semibold text-navy md:flex"
+            className="hidden items-center gap-7 text-sm font-semibold text-navy md:flex"
             aria-label="Quick Credit Verification sections"
           >
             {navItems.map(({ id, label }) => {
@@ -231,16 +232,11 @@ function VerificationNav({ activeSection }: { activeSection: string }) {
                 <a
                   key={id}
                   href={`#${id}`}
-                  className={`relative py-1 transition-colors hover:text-primary ${isActive ? "text-primary" : "text-navy"}`}
+                  className={`nav-link transition-colors hover:text-primary ${
+                    isActive ? "text-primary [&::after]:w-full" : ""
+                  }`}
                 >
                   {label}
-                  {isActive && (
-                    <motion.span
-                      {...(reduce ? {} : { layoutId: "qcv-active-nav" })}
-                      transition={springSnappy}
-                      className="absolute inset-x-0 -bottom-1 h-[3px] rounded-full bg-primary"
-                    />
-                  )}
                 </a>
               );
             })}
@@ -248,10 +244,10 @@ function VerificationNav({ activeSection }: { activeSection: string }) {
 
           <Link
             to="/"
-            className="group inline-flex items-center justify-center gap-2 rounded-lg bg-navy px-4 py-2.5 font-heading text-xs font-bold uppercase tracking-wider text-navy-foreground transition-colors duration-200 hover:bg-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:px-5"
+            className="group inline-flex items-center justify-center gap-2 rounded-lg bg-navy px-4 py-2.5 font-heading text-xs font-bold uppercase tracking-wider text-navy-foreground shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary hover:shadow-cta-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:px-5"
           >
             <ArrowLeft
-              className="size-3.5 transition-transform duration-200 group-hover:-translate-x-0.5"
+              className="size-3.5 transition-transform duration-300 group-hover:-translate-x-1"
               aria-hidden
             />
             Back to Home
@@ -261,7 +257,7 @@ function VerificationNav({ activeSection }: { activeSection: string }) {
         <motion.div
           aria-hidden
           style={{ scaleX: reduce ? 0 : scaleX }}
-          className="h-[3px] w-full origin-left bg-primary"
+          className="absolute inset-x-0 bottom-0 h-[2px] w-full origin-left bg-primary"
         />
       </header>
     </>
